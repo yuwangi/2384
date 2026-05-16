@@ -1,0 +1,56 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/params/params",
+    "pages/input/input",
+    "pages/result/result",
+    "pages/scenario/scenario"
+  ],
+  "tabBar": {
+    "color": "#9ca3af",
+    "selectedColor": "#4776e6",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "images/tab/home.png",
+        "selectedIconPath": "images/tab/home_active.png"
+      },
+      {
+        "pagePath": "pages/params/params",
+        "text": "参数",
+        "iconPath": "images/tab/params.png",
+        "selectedIconPath": "images/tab/params_active.png"
+      },
+      {
+        "pagePath": "pages/input/input",
+        "text": "录入",
+        "iconPath": "images/tab/input.png",
+        "selectedIconPath": "images/tab/input_active.png"
+      },
+      {
+        "pagePath": "pages/result/result",
+        "text": "结果",
+        "iconPath": "images/tab/result.png",
+        "selectedIconPath": "images/tab/result_active.png"
+      },
+      {
+        "pagePath": "pages/scenario/scenario",
+        "text": "情景",
+        "iconPath": "images/tab/scenario.png",
+        "selectedIconPath": "images/tab/scenario_active.png"
+      }
+    ]
+  },
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#4776e6",
+    "navigationBarTitleText": "经销政策模拟演算",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f0f4ff"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

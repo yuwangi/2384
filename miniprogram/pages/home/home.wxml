@@ -1,0 +1,118 @@
+<!-- pages/home/home.wxml -->
+<scroll-view scroll-y="true" class="scroll-wrap">
+  <!-- 渐变头部 -->
+  <view class="page-header">
+    <view class="header-title">📊 经销政策模拟演算</view>
+    <view class="header-sub">基于年度增长的阶梯返利政策财务模拟器</view>
+  </view>
+
+  <view class="page-content">
+    <!-- 三步流程 -->
+    <view class="flow-card card">
+      <view class="flow-title">核心逻辑｜三步流程</view>
+      <view class="flow-row">
+        <view class="flow-item">
+          <view class="flow-icon">🎯</view>
+          <view class="flow-name">触发</view>
+          <view class="flow-desc">增长率判定</view>
+        </view>
+        <view class="flow-arrow">→</view>
+        <view class="flow-item">
+          <view class="flow-icon">🗂️</view>
+          <view class="flow-name">映射</view>
+          <view class="flow-desc">返利比例</view>
+        </view>
+        <view class="flow-arrow">→</view>
+        <view class="flow-item">
+          <view class="flow-icon">💰</view>
+          <view class="flow-name">兑现</view>
+          <view class="flow-desc">货款抵扣</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 参数概览 -->
+    <view class="section-title">当前参数概览</view>
+    <view class="metric-row">
+      <view class="metric-card blue">
+        <view class="metric-label">增长阈值（三档）</view>
+        <view class="metric-value" style="font-size:30rpx;">{{tier1}} / {{tier2}} / {{tier3}}</view>
+        <view class="metric-sub">低/中/高增长判定</view>
+      </view>
+      <view class="metric-card green">
+        <view class="metric-label">返利比例（三档）</view>
+        <view class="metric-value" style="font-size:30rpx;">{{rate1}} / {{rate2}} / {{rate3}}</view>
+        <view class="metric-sub">低/中/高档返利率</view>
+      </view>
+    </view>
+
+    <view class="metric-row">
+      <view class="metric-card orange">
+        <view class="metric-label">模拟年限</view>
+        <view class="metric-value">10 年</view>
+        <view class="metric-sub">第1年为基准期</view>
+      </view>
+      <view class="metric-card red">
+        <view class="metric-label">首年结算额</view>
+        <view class="metric-value">{{baseSettlement}}</view>
+        <view class="metric-sub">万元</view>
+      </view>
+    </view>
+
+    <!-- 末次结果 -->
+    <view class="section-title">最新演算结果</view>
+    <view class="card result-summary">
+      <view class="rs-item">
+        <view class="rs-label">累计毛利率 (P)</view>
+        <view class="rs-value blue-text">{{lastP}}</view>
+      </view>
+      <view class="rs-divider"></view>
+      <view class="rs-item">
+        <view class="rs-label">累计折扣率 (Q)</view>
+        <view class="rs-value green-text">{{lastQ}}</view>
+      </view>
+    </view>
+
+    <!-- 政策规则 -->
+    <view class="section-title">政策核心规则</view>
+    <view class="card">
+      <view class="rule-item">
+        <view class="rule-icon">📈</view>
+        <view class="rule-content">
+          <view class="rule-title">增长年份奖励</view>
+          <view class="rule-desc">增长率 > 0% 时，返利基于上年结算基数，力度更大</view>
+        </view>
+      </view>
+      <view class="divider"></view>
+      <view class="rule-item">
+        <view class="rule-icon">📉</view>
+        <view class="rule-content">
+          <view class="rule-title">停滞年份惩罚</view>
+          <view class="rule-desc">增长率 ≤ 0% 时，返利基于本年较低结算基数</view>
+        </view>
+      </view>
+      <view class="divider"></view>
+      <view class="rule-item">
+        <view class="rule-icon">🔄</view>
+        <view class="rule-content">
+          <view class="rule-title">返利兑现方式</view>
+          <view class="rule-desc">不以现金支付，次年以货款抵扣形式兑现</view>
+        </view>
+      </view>
+      <view class="divider"></view>
+      <view class="rule-item">
+        <view class="rule-icon">📊</view>
+        <view class="rule-content">
+          <view class="rule-title">双维度考核</view>
+          <view class="rule-desc">累计毛利率（供应商）vs 累计折扣率（经销商）</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 快捷按钮 -->
+    <view class="btn-row">
+      <button class="btn-secondary half-btn" bindtap="goParams">⚙️ 调整参数</button>
+      <button class="btn-primary half-btn" bindtap="goResult">📈 查看结果</button>
+    </view>
+  </view>
+</scroll-view>

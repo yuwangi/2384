@@ -1,0 +1,74 @@
+/* pages/params/params.wxss */
+.param-item { margin-bottom: 12rpx; }
+.param-item:last-child { margin-bottom: 0; }
+
+.param-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+
+.param-val {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.tip-text {
+  font-size: 22rpx;
+  color: #9ca3af;
+  margin-top: 16rpx;
+}
+
+.gmr-card { padding: 20rpx 24rpx; }
+
+.gmr-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.gmr-item {
+  width: calc(50% - 8rpx);
+  background: #f8faff;
+  border-radius: 16rpx;
+  padding: 16rpx;
+}
+
+.gmr-year {
+  font-size: 22rpx;
+  color: #6b7280;
+  font-weight: 600;
+  margin-bottom: 10rpx;
+}
+
+.gmr-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.gmr-btn {
+  width: 52rpx;
+  height: 52rpx;
+  background: #4776e6;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.gmr-val {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #4776e6;
+}
+
+.btn-row {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 8rpx;
+}

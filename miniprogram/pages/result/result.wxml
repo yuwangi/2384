@@ -1,0 +1,130 @@
+<!-- pages/result/result.wxml -->
+<scroll-view scroll-y="true" style="height:100vh; background:#f0f4ff;">
+  <view class="page-header">
+    <view class="header-title">📈 结果分析</view>
+    <view class="header-sub">十年期政策综合演算 · 完整数据</view>
+  </view>
+
+  <view class="page-content">
+    <!-- 核心指标卡 -->
+    <view class="section-title">十年期核心指标</view>
+    <view class="metric-row">
+      <view class="metric-card blue">
+        <view class="metric-label">累计毛利率 (P)</view>
+        <view class="metric-value">{{finalP}}</view>
+        <view class="metric-sub">供应商盈利水平</view>
+      </view>
+      <view class="metric-card green">
+        <view class="metric-label">累计折扣率 (Q)</view>
+        <view class="metric-value">{{finalQ}}</view>
+        <view class="metric-sub">经销商价格折扣</view>
+      </view>
+    </view>
+    <view class="metric-row">
+      <view class="metric-card orange">
+        <view class="metric-label">累计结算额</view>
+        <view class="metric-value" style="font-size:36rpx;">{{finalN}}</view>
+        <view class="metric-sub">万元</view>
+      </view>
+      <view class="metric-card red">
+        <view class="metric-label">累计毛利</view>
+        <view class="metric-value" style="font-size:36rpx;">{{finalO}}</view>
+        <view class="metric-sub">万元</view>
+      </view>
+    </view>
+
+    <!-- P/Q 趋势图（CSS条形可视化） -->
+    <view class="section-title">累计毛利率趋势 (P)</view>
+    <view class="card chart-card">
+      <view class="chart-row" wx:for="{{pqRows}}" wx:key="index">
+        <view class="chart-year">{{item.yearLabel}}</view>
+        <view class="chart-bar-wrap">
+          <view class="chart-bar p-bar" style="width:{{item.pWidth}}%;"></view>
+          <view class="chart-val">{{item.pStr}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-title">累计折扣率趋势 (Q)</view>
+    <view class="card chart-card">
+      <view class="chart-row" wx:for="{{pqRows}}" wx:key="index">
+        <view class="chart-year">{{item.yearLabel}}</view>
+        <view class="chart-bar-wrap">
+          <view class="chart-bar q-bar" style="width:{{item.qWidth}}%;"></view>
+          <view class="chart-val" style="color:#07c160;">{{item.qStr}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 年度返利金额 -->
+    <view class="section-title">年度返利金额 (L)</view>
+    <view class="card chart-card">
+      <view class="chart-row" wx:for="{{rebateRows}}" wx:key="index">
+        <view class="chart-year">{{item.yearLabel}}</view>
+        <view class="chart-bar-wrap">
+          <view class="chart-bar l-bar" style="width:{{item.lWidth}}%;"></view>
+          <view class="chart-val" style="color:#8e54e9;">{{item.lStr}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 完整演算表格 -->
+    <view class="section-title">完整演算明细</view>
+    <view class="card" style="padding:0; overflow:hidden;">
+      <scroll-view scroll-x="true">
+        <view style="min-width:900rpx;">
+          <view class="table-head">
+            <view class="th" style="min-width:60rpx;">年</view>
+            <view class="th">D<br/>结算额</view>
+            <view class="th">F<br/>增长率</view>
+            <view class="th">G<br/>档位</view>
+            <view class="th">K<br/>返利率</view>
+            <view class="th">L<br/>返利额</view>
+            <view class="th">P<br/>毛利率</view>
+            <view class="th">Q<br/>折扣率</view>
+          </view>
+          <view class="table-row {{index % 2 === 1 ? 'row-even' : ''}}" wx:for="{{tableRows}}" wx:key="index">
+            <view class="td" style="min-width:60rpx; font-weight:700;">Y{{item.year}}</view>
+            <view class="td">{{item.D}}</view>
+            <view class="td {{item.fCls}}">{{item.F}}</view>
+            <view class="td">
+              <view class="tier-badge {{item.gCls}}">{{item.G}}</view>
+            </view>
+            <view class="td">{{item.K}}</view>
+            <view class="td">{{item.L}}</view>
+            <view class="td accent">{{item.P}}</view>
+            <view class="td green">{{item.Q}}</view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 洞察 -->
+    <view class="section-title">模型洞察</view>
+    <view class="card">
+      <view class="insight-item">
+        <view class="insight-icon">💡</view>
+        <view class="insight-body">
+          <view class="insight-title">激励相容</view>
+          <view class="insight-desc">返利基于上年基数，大幅提升经销商持续增长动力</view>
+        </view>
+      </view>
+      <view class="divider"></view>
+      <view class="insight-item">
+        <view class="insight-icon">💡</view>
+        <view class="insight-body">
+          <view class="insight-title">风险对冲</view>
+          <view class="insight-desc">返利以货款抵扣发放，改善供应商现金流</view>
+        </view>
+      </view>
+      <view class="divider"></view>
+      <view class="insight-item">
+        <view class="insight-icon">💡</view>
+        <view class="insight-body">
+          <view class="insight-title">长期绑定</view>
+          <view class="insight-desc">累计指标引导双方关注长期合作，而非单年得失</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</scroll-view>

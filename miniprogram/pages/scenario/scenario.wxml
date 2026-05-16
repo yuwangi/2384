@@ -1,0 +1,124 @@
+<!-- pages/scenario/scenario.wxml -->
+<scroll-view scroll-y="true" style="height:100vh; background:#f0f4ff;">
+  <view class="page-header">
+    <view class="header-title">🎯 情景模拟对比</view>
+    <view class="header-sub">高增长 / 波动增长 / 停滞增长 三情景</view>
+  </view>
+
+  <view class="page-content">
+    <!-- 情景说明卡 -->
+    <view class="scenario-banner">
+      <view class="sc-item sc-high">
+        <view class="sc-icon">🚀</view>
+        <view class="sc-name">高增长</view>
+        <view class="sc-desc">年增22-30%</view>
+      </view>
+      <view class="sc-item sc-vol">
+        <view class="sc-icon">〰️</view>
+        <view class="sc-name">波动增长</view>
+        <view class="sc-desc">高低交替±25%</view>
+      </view>
+      <view class="sc-item sc-stag">
+        <view class="sc-icon">📉</view>
+        <view class="sc-name">停滞增长</view>
+        <view class="sc-desc">年增-2%~4%</view>
+      </view>
+    </view>
+
+    <button class="btn-primary" style="margin-bottom:24rpx;" bindtap="refresh">🔄 重新随机生成情景</button>
+
+    <!-- 累计毛利率对比 -->
+    <view class="section-title">累计毛利率 (P) 对比</view>
+    <view class="card chart-card">
+      <view class="legend-row">
+        <view class="legend-item"><view class="dot high-dot"></view>高增长</view>
+        <view class="legend-item"><view class="dot vol-dot"></view>波动</view>
+        <view class="legend-item"><view class="dot stag-dot"></view>停滞</view>
+      </view>
+      <view class="compare-row" wx:for="{{pRows}}" wx:key="index">
+        <view class="compare-year">{{item.yearLabel}}</view>
+        <view class="compare-bars">
+          <view class="c-bar high-bar" style="width:{{item.highW}}%;"></view>
+          <view class="c-bar vol-bar"  style="width:{{item.volW}}%;"></view>
+          <view class="c-bar stag-bar" style="width:{{item.stagW}}%;"></view>
+        </view>
+        <view class="compare-vals">
+          <view class="cv high-txt">{{item.highStr}}</view>
+          <view class="cv vol-txt">{{item.volStr}}</view>
+          <view class="cv stag-txt">{{item.stagStr}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 累计折扣率对比 -->
+    <view class="section-title">累计折扣率 (Q) 对比</view>
+    <view class="card chart-card">
+      <view class="legend-row">
+        <view class="legend-item"><view class="dot high-dot"></view>高增长</view>
+        <view class="legend-item"><view class="dot vol-dot"></view>波动</view>
+        <view class="legend-item"><view class="dot stag-dot"></view>停滞</view>
+      </view>
+      <view class="compare-row" wx:for="{{qRows}}" wx:key="index">
+        <view class="compare-year">{{item.yearLabel}}</view>
+        <view class="compare-bars">
+          <view class="c-bar high-bar" style="width:{{item.highW}}%;"></view>
+          <view class="c-bar vol-bar"  style="width:{{item.volW}}%;"></view>
+          <view class="c-bar stag-bar" style="width:{{item.stagW}}%;"></view>
+        </view>
+        <view class="compare-vals">
+          <view class="cv high-txt">{{item.highStr}}</view>
+          <view class="cv vol-txt">{{item.volStr}}</view>
+          <view class="cv stag-txt">{{item.stagStr}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 终态汇总表 -->
+    <view class="section-title">十年期终态指标汇总</view>
+    <view class="card" style="padding:0; overflow:hidden;">
+      <view class="table-head">
+        <view class="th">情景</view>
+        <view class="th">毛利率P</view>
+        <view class="th">折扣率Q</view>
+        <view class="th">总返利</view>
+      </view>
+      <view class="table-row">
+        <view class="td"><view class="tier-badge tier-3">🚀高增长</view></view>
+        <view class="td accent">{{summaryHigh.P}}</view>
+        <view class="td green">{{summaryHigh.Q}}</view>
+        <view class="td">{{summaryHigh.totalL}}</view>
+      </view>
+      <view class="table-row row-even">
+        <view class="td"><view class="tier-badge tier-2">〰️波动</view></view>
+        <view class="td accent">{{summaryVol.P}}</view>
+        <view class="td green">{{summaryVol.Q}}</view>
+        <view class="td">{{summaryVol.totalL}}</view>
+      </view>
+      <view class="table-row">
+        <view class="td"><view class="tier-badge tier-0">📉停滞</view></view>
+        <view class="td accent">{{summaryStag.P}}</view>
+        <view class="td green">{{summaryStag.Q}}</view>
+        <view class="td">{{summaryStag.totalL}}</view>
+      </view>
+    </view>
+
+    <!-- 结论 -->
+    <view class="section-title">情景对比结论</view>
+    <view class="card">
+      <view class="conclusion-item">
+        <view class="conclusion-title">🚀 高增长情景</view>
+        <view class="conclusion-body">累计折扣率最高，经销商获益最大；返利基于上年高基数计算，政策强激励特性充分体现。</view>
+      </view>
+      <view class="divider"></view>
+      <view class="conclusion-item">
+        <view class="conclusion-title">〰️ 波动增长情景</view>
+        <view class="conclusion-body">奇偶年交替的增减导致返利波动，指标介于高低之间，政策呈现平均化效果。</view>
+      </view>
+      <view class="divider"></view>
+      <view class="conclusion-item">
+        <view class="conclusion-title">📉 停滞增长情景</view>
+        <view class="conclusion-body">增长率长期低于10%阈值，鲜少触发返利；经销商获益最少，供应商毛利率相对最高。</view>
+      </view>
+    </view>
+  </view>
+</scroll-view>
