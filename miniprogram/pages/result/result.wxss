@@ -1,0 +1,63 @@
+/* pages/result/result.wxss */
+.chart-card { padding: 24rpx; }
+
+.chart-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 14rpx;
+  gap: 12rpx;
+}
+
+.chart-year {
+  min-width: 56rpx;
+  font-size: 22rpx;
+  color: #6b7280;
+  font-weight: 600;
+}
+
+.chart-bar-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  background: #f0f4ff;
+  border-radius: 8rpx;
+  padding: 0 12rpx;
+  min-height: 40rpx;
+}
+
+.chart-bar {
+  height: 28rpx;
+  border-radius: 8rpx;
+  transition: width 0.3s;
+  min-width: 4rpx;
+}
+
+.p-bar { background: linear-gradient(90deg, #4776e6, #8e54e9); }
+.q-bar { background: linear-gradient(90deg, #07c160, #38ef7d); }
+.l-bar { background: linear-gradient(90deg, #8e54e9, #f45c43); }
+
+.chart-val {
+  font-size: 20rpx;
+  font-weight: 600;
+  color: #4776e6;
+  min-width: 80rpx;
+  text-align: right;
+}
+
+.row-even { background: #f8faff; }
+
+.rate-high { color: #ee0a24; font-weight: 600; }
+.rate-mid  { color: #ffa900; font-weight: 600; }
+.rate-low  { color: #07c160; font-weight: 600; }
+.rate-neg  { color: #9ca3af; }
+
+.insight-item {
+  display: flex;
+  gap: 20rpx;
+  padding: 20rpx 0;
+  align-items: flex-start;
+}
+.insight-icon  { font-size: 36rpx; flex-shrink: 0; }
+.insight-title { font-size: 28rpx; font-weight: 600; margin-bottom: 8rpx; }
+.insight-desc  { font-size: 24rpx; color: #6b7280; line-height: 1.6; }

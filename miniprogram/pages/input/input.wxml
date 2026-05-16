@@ -1,0 +1,47 @@
+<!-- pages/input/input.wxml -->
+<scroll-view scroll-y="true" style="height:100vh; background:#f0f4ff;">
+  <view class="page-header">
+    <view class="header-title">📝 数据录入</view>
+    <view class="header-sub">输入十年期各年实际结算总额（万元）</view>
+  </view>
+
+  <view class="page-content">
+    <!-- 批量预填 -->
+    <view class="section-title">批量预填工具</view>
+    <view class="card">
+      <view class="fill-row">
+        <view class="fill-col">
+          <view class="fill-label">首年结算额（万元）</view>
+          <input class="fill-input" type="digit" value="{{fillBase}}" bindinput="onFillBaseInput" placeholder="如：1000" />
+        </view>
+        <view class="fill-col">
+          <view class="fill-label">年均增长率（%）</view>
+          <input class="fill-input" type="digit" value="{{fillRate}}" bindinput="onFillRateInput" placeholder="如：20" />
+        </view>
+      </view>
+      <view class="fill-btns">
+        <button class="btn-secondary fill-btn" bindtap="fillLinear">等差填入</button>
+        <button class="btn-secondary fill-btn" bindtap="fillCompound">等比填入</button>
+      </view>
+    </view>
+
+    <!-- 逐行输入 -->
+    <view class="section-title">十年结算额明细</view>
+    <view class="card input-list-card">
+      <view class="input-row" wx:for="{{rows}}" wx:key="index">
+        <view class="year-col">
+          <view class="year-num">Y{{item.year}}</view>
+          <view class="year-text">第{{item.year}}年</view>
+        </view>
+        <input class="amount-input" type="digit" value="{{item.display}}"
+          data-index="{{index}}" bindinput="onAmountInput" placeholder="请输入结算额" />
+        <view class="growth-tag {{item.cls}}">{{item.growthStr}}</view>
+      </view>
+    </view>
+
+    <view class="btn-row">
+      <button class="btn-secondary" style="width:160rpx;" bindtap="handleReset">🔄</button>
+      <button class="btn-primary" style="flex:1;" bindtap="handleSave">✅ 保存并查看结果</button>
+    </view>
+  </view>
+</scroll-view>

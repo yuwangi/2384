@@ -1,0 +1,94 @@
+<!-- pages/params/params.wxml -->
+<scroll-view scroll-y="true" style="height:100vh; background:#f0f4ff;">
+  <view class="page-header">
+    <view class="header-title">⚙️ 参数配置</view>
+    <view class="header-sub">设置增长阶梯阈值与返利比例</view>
+  </view>
+
+  <view class="page-content">
+    <!-- 增长阶梯 -->
+    <view class="section-title">增长阶梯阈值</view>
+    <view class="card">
+      <view class="param-item">
+        <view class="param-header">
+          <view class="tier-badge tier-3">🔴 第三档（高增长）</view>
+          <view class="param-val" style="color:#ee0a24;">≥ {{tier3Show}}%</view>
+        </view>
+        <slider min="10" max="50" step="1" value="{{tier3Val}}" activeColor="#ee0a24"
+          bindchange="onTier3Change" show-value="false" />
+      </view>
+      <view class="divider"></view>
+      <view class="param-item">
+        <view class="param-header">
+          <view class="tier-badge tier-2">🟡 第二档（中增长）</view>
+          <view class="param-val" style="color:#ffa900;">≥ {{tier2Show}}%</view>
+        </view>
+        <slider min="5" max="30" step="1" value="{{tier2Val}}" activeColor="#ffa900"
+          bindchange="onTier2Change" show-value="false" />
+      </view>
+      <view class="divider"></view>
+      <view class="param-item">
+        <view class="param-header">
+          <view class="tier-badge tier-1">🟢 第一档（低增长）</view>
+          <view class="param-val" style="color:#07c160;">≥ {{tier1Show}}%</view>
+        </view>
+        <slider min="1" max="20" step="1" value="{{tier1Val}}" activeColor="#07c160"
+          bindchange="onTier1Change" show-value="false" />
+      </view>
+      <view class="tip-text">ℹ️ 增长率低于第一档阈值时，不享受返利</view>
+    </view>
+
+    <!-- 返利比例 -->
+    <view class="section-title">对应返利比例</view>
+    <view class="card">
+      <view class="param-item">
+        <view class="param-header">
+          <view class="tier-badge tier-3">🔴 第三档返利率</view>
+          <view class="param-val" style="color:#ee0a24;">{{rate3Show}}%</view>
+        </view>
+        <slider min="1" max="30" step="0.5" value="{{rate3Val}}" activeColor="#ee0a24"
+          bindchange="onRate3Change" show-value="false" />
+      </view>
+      <view class="divider"></view>
+      <view class="param-item">
+        <view class="param-header">
+          <view class="tier-badge tier-2">🟡 第二档返利率</view>
+          <view class="param-val" style="color:#ffa900;">{{rate2Show}}%</view>
+        </view>
+        <slider min="1" max="20" step="0.5" value="{{rate2Val}}" activeColor="#ffa900"
+          bindchange="onRate2Change" show-value="false" />
+      </view>
+      <view class="divider"></view>
+      <view class="param-item">
+        <view class="param-header">
+          <view class="tier-badge tier-1">🟢 第一档返利率</view>
+          <view class="param-val" style="color:#07c160;">{{rate1Show}}%</view>
+        </view>
+        <slider min="1" max="15" step="0.5" value="{{rate1Val}}" activeColor="#07c160"
+          bindchange="onRate1Change" show-value="false" />
+      </view>
+    </view>
+
+    <!-- 各年毛利率 -->
+    <view class="section-title">各年预设毛利率 (C)</view>
+    <view class="card gmr-card">
+      <view class="gmr-grid">
+        <block wx:for="{{gmrList}}" wx:key="index">
+          <view class="gmr-item">
+            <view class="gmr-year">第{{item.year}}年</view>
+            <view class="gmr-controls">
+              <view class="gmr-btn" bindtap="decGmr" data-index="{{index}}">－</view>
+              <view class="gmr-val">{{item.display}}</view>
+              <view class="gmr-btn" bindtap="incGmr" data-index="{{index}}">＋</view>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view class="btn-row">
+      <button class="btn-secondary" style="flex:1;" bindtap="handleReset">🔄 恢复默认</button>
+      <button class="btn-primary" style="flex:1;" bindtap="handleSave">✅ 保存参数</button>
+    </view>
+  </view>
+</scroll-view>
